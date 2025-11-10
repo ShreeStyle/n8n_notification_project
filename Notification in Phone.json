@@ -1,0 +1,123 @@
+{
+  "name": "Notification in Phone",
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "triggerAtHour": 11
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        0,
+        0
+      ],
+      "id": "13ed5057-df4f-478a-8da2-06300469f627",
+      "name": "Morning Reminder"
+    },
+    {
+      "parameters": {
+        "chatId": "7439554702",
+        "text": "❤️ Good morning Shree!!! Time to plan your day baby.. wake up and write it down your all task.",
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        208,
+        0
+      ],
+      "id": "b1e6cae9-96b0-40c6-b82b-8ef2ad9269de",
+      "name": "Send a text message",
+      "webhookId": "6c2e0dbc-a895-4a5c-862a-e44e9105f94c",
+      "credentials": {
+        "telegramApi": {
+          "id": "hbCmCvArPRrIaQTo",
+          "name": "Telegram account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "triggerAtHour": 15
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        96,
+        224
+      ],
+      "id": "4316f4c5-a5e9-4d51-8e7f-85cd1744ea83",
+      "name": "Night Reminder"
+    },
+    {
+      "parameters": {
+        "chatId": "7439554702",
+        "text": "Hey achiever Dhanashree!   Did you wrap up your goals for today???   You’re one step closer to your best self shree",
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        352,
+        224
+      ],
+      "id": "72940e40-70d8-493c-8e93-d8605cd7b4f3",
+      "name": "Send a text message1",
+      "webhookId": "6c2e0dbc-a895-4a5c-862a-e44e9105f94c",
+      "credentials": {
+        "telegramApi": {
+          "id": "hbCmCvArPRrIaQTo",
+          "name": "Telegram account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Morning Reminder": {
+      "main": [
+        [
+          {
+            "node": "Send a text message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Night Reminder": {
+      "main": [
+        [
+          {
+            "node": "Send a text message1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "c77b2f74-4fbe-4e8b-8775-7688644b37e3",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "ee9a86a279cc67a7ae6e3b87a65134c6153d0cb4680d2de63f8436bb4bec4b41"
+  },
+  "id": "SjjFYrswxwtSJzpP",
+  "tags": []
+}
